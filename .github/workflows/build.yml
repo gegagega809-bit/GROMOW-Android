@@ -113,7 +113,7 @@ jobs:
           path: libbox-inputs
           
 
-               - name: Merge libraries
+      - name: Merge libraries
         run: |
           cd sing-box
           mapfile -t AARS < <(find ../libbox-inputs -type f -name libbox.aar)
