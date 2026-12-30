@@ -69,6 +69,7 @@ fun SettingsScreen(navController: NavController) {
     val hookStatus by HookStatusClient.status.collectAsState()
     val hasPendingPrivilegeDowngrade = HookModuleUpdateNotifier.isDowngrade(hookStatus)
     val hasPendingPrivilegeUpdate = HookModuleUpdateNotifier.isUpgrade(hookStatus)
+
     LaunchedEffect(Unit) {
         HookStatusClient.refresh()
     }
@@ -76,8 +77,7 @@ fun SettingsScreen(navController: NavController) {
     val scaffoldPadding = LocalScaffoldPadding.current
 
     Column(
-        modifier =
-        Modifier
+        modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.surface)
             .verticalScroll(rememberScrollState())
@@ -86,14 +86,11 @@ fun SettingsScreen(navController: NavController) {
                 bottom = scaffoldPadding.calculateBottomPadding() + 8.dp,
             ),
     ) {
-        // General Settings Group
         Card(
-            modifier =
-            Modifier
+            modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 8.dp),
-            colors =
-            CardDefaults.cardColors(
+            colors = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.surfaceContainer,
             ),
         ) {
@@ -117,12 +114,35 @@ fun SettingsScreen(navController: NavController) {
                             Badge(containerColor = MaterialTheme.colorScheme.primary)
                         }
                     },
-                    modifier =
-                    Modifier
+                    modifier = Modifier
                         .clip(RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp))
                         .clickable { navController.navigate("settings/app") },
-                    colors =
-                    ListItemDefaults.colors(
+                    colors = ListItemDefaults.colors(
+                        containerColor = Color.Transparent,
+                    ),
+                )
+
+                ListItem(
+                    headlineContent = {
+                        Text(
+                            "Оформление GROMOW",
+                            style = MaterialTheme.typography.bodyLarge,
+                        )
+                    },
+                    supportingContent = {
+                        Text("Темы, цвета и внешний вид приложения")
+                    },
+                    leadingContent = {
+                        Icon(
+                            imageVector = Icons.Outlined.Tune,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                        )
+                    },
+                    modifier = Modifier.clickable {
+                        navController.navigate("settings/gromow_theme")
+                    },
+                    colors = ListItemDefaults.colors(
                         containerColor = Color.Transparent,
                     ),
                 )
@@ -141,11 +161,10 @@ fun SettingsScreen(navController: NavController) {
                             tint = MaterialTheme.colorScheme.primary,
                         )
                     },
-                    modifier =
-                    Modifier
-                        .clickable { navController.navigate("settings/core") },
-                    colors =
-                    ListItemDefaults.colors(
+                    modifier = Modifier.clickable {
+                        navController.navigate("settings/core")
+                    },
+                    colors = ListItemDefaults.colors(
                         containerColor = Color.Transparent,
                     ),
                 )
@@ -164,9 +183,10 @@ fun SettingsScreen(navController: NavController) {
                             tint = MaterialTheme.colorScheme.primary,
                         )
                     },
-                    modifier = Modifier.clickable { navController.navigate("settings/service") },
-                    colors =
-                    ListItemDefaults.colors(
+                    modifier = Modifier.clickable {
+                        navController.navigate("settings/service")
+                    },
+                    colors = ListItemDefaults.colors(
                         containerColor = Color.Transparent,
                     ),
                 )
@@ -185,11 +205,10 @@ fun SettingsScreen(navController: NavController) {
                             tint = MaterialTheme.colorScheme.primary,
                         )
                     },
-                    modifier =
-                    Modifier
-                        .clickable { navController.navigate("settings/profile_override") },
-                    colors =
-                    ListItemDefaults.colors(
+                    modifier = Modifier.clickable {
+                        navController.navigate("settings/profile_override")
+                    },
+                    colors = ListItemDefaults.colors(
                         containerColor = Color.Transparent,
                     ),
                 )
@@ -208,11 +227,10 @@ fun SettingsScreen(navController: NavController) {
                             tint = MaterialTheme.colorScheme.primary,
                         )
                     },
-                    modifier =
-                    Modifier
-                        .clickable { navController.navigate("settings/remote_control") },
-                    colors =
-                    ListItemDefaults.colors(
+                    modifier = Modifier.clickable {
+                        navController.navigate("settings/remote_control")
+                    },
+                    colors = ListItemDefaults.colors(
                         containerColor = Color.Transparent,
                     ),
                 )
@@ -238,19 +256,18 @@ fun SettingsScreen(navController: NavController) {
                             Badge(containerColor = LocalStatusColors.current.medium)
                         }
                     },
-                    modifier =
-                    Modifier
+                    modifier = Modifier
                         .clip(RoundedCornerShape(bottomStart = 12.dp, bottomEnd = 12.dp))
-                        .clickable { navController.navigate("settings/privilege") },
-                    colors =
-                    ListItemDefaults.colors(
+                        .clickable {
+                            navController.navigate("settings/privilege")
+                        },
+                    colors = ListItemDefaults.colors(
                         containerColor = Color.Transparent,
                     ),
                 )
             }
         }
 
-        // About Section
         Text(
             text = stringResource(R.string.about),
             style = MaterialTheme.typography.labelLarge,
@@ -259,12 +276,10 @@ fun SettingsScreen(navController: NavController) {
         )
 
         Card(
-            modifier =
-            Modifier
+            modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp),
-            colors =
-            CardDefaults.cardColors(
+            colors = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.surfaceContainer,
             ),
         ) {
@@ -290,17 +305,17 @@ fun SettingsScreen(navController: NavController) {
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     },
-                    modifier =
-                    Modifier
+                    modifier = Modifier
                         .clip(RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp))
                         .clickable {
                             val intent = android.content.Intent(android.content.Intent.ACTION_VIEW)
                             val language = AppLanguage.documentationLanguage(context)
-                            intent.data = android.net.Uri.parse("https://sing-box.sagernet.org/$language/docs/")
+                            intent.data = android.net.Uri.parse(
+                                "https://sing-box.sagernet.org/$language/docs/"
+                            )
                             context.startActivity(intent)
                         },
-                    colors =
-                    ListItemDefaults.colors(
+                    colors = ListItemDefaults.colors(
                         containerColor = Color.Transparent,
                     ),
                 )
@@ -326,16 +341,14 @@ fun SettingsScreen(navController: NavController) {
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     },
-                    modifier =
-                    Modifier
-                        .clickable {
-                            val intent = android.content.Intent(android.content.Intent.ACTION_VIEW)
-                            intent.data =
-                                android.net.Uri.parse("https://github.com/SagerNet/sing-box-for-android")
-                            context.startActivity(intent)
-                        },
-                    colors =
-                    ListItemDefaults.colors(
+                    modifier = Modifier.clickable {
+                        val intent = android.content.Intent(android.content.Intent.ACTION_VIEW)
+                        intent.data = android.net.Uri.parse(
+                            "https://github.com/SagerNet/sing-box-for-android"
+                        )
+                        context.startActivity(intent)
+                    },
+                    colors = ListItemDefaults.colors(
                         containerColor = Color.Transparent,
                     ),
                 )
@@ -361,16 +374,14 @@ fun SettingsScreen(navController: NavController) {
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     },
-                    modifier =
-                    Modifier
+                    modifier = Modifier
                         .clip(RoundedCornerShape(bottomStart = 12.dp, bottomEnd = 12.dp))
                         .clickable {
                             val intent = android.content.Intent(android.content.Intent.ACTION_VIEW)
                             intent.data = android.net.Uri.parse("https://sekai.icu/sponsors/")
                             context.startActivity(intent)
                         },
-                    colors =
-                    ListItemDefaults.colors(
+                    colors = ListItemDefaults.colors(
                         containerColor = Color.Transparent,
                     ),
                 )
