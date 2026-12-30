@@ -36,6 +36,7 @@ import io.nekohasekai.sfa.compose.screen.settings.ProfileOverrideScreen
 import io.nekohasekai.sfa.compose.screen.settings.RemoteControlScreen
 import io.nekohasekai.sfa.compose.screen.settings.ServiceSettingsScreen
 import io.nekohasekai.sfa.compose.screen.settings.SettingsScreen
+import io.nekohasekai.sfa.compose.screen.customization.ThemePickerScreen
 import io.nekohasekai.sfa.compose.screen.settings.TailscaleFontPickerScreen
 import io.nekohasekai.sfa.compose.screen.settings.TailscaleGhosttyConfigEditorScreen
 import io.nekohasekai.sfa.compose.screen.settings.TailscaleTerminalConfigScreen
@@ -639,7 +640,15 @@ fun NavHost(
         composable(Screen.Settings.route) {
             SettingsScreen(navController = navController)
         }
-
+composable(
+    route = "settings/gromow_theme",
+    enterTransition = slideInFromRight,
+    exitTransition = slideOutToLeft,
+    popEnterTransition = slideInFromLeft,
+    popExitTransition = slideOutToRight,
+) {
+    ThemePickerScreen()
+}
         // Settings subscreens with slide animations
         composable(
             route = "settings/app",
