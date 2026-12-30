@@ -113,11 +113,13 @@ jobs:
           path: libbox-inputs
           
 
-      - name: Merge libraries
+               - name: Merge libraries
         run: |
           cd sing-box
-          go run ./cmd/internal/merge_aar -output ../libbox.aar ../libbox-inputs/*/libbox.aar
-          go run ./cmd/internal/merge_aar -output ../libbox-legacy.aar ../libbox-inputs/*/libbox-legacy.aar
+          mapfile -t AARS < <(find ../libbox-inputs -type f -name libbox.aar)
+          mapfile -t LEGACY_AARS < <(find ../libbox-inputs -type f -name libbox-legacy.aar)
+          go run ./cmd/internal/merge_aar -output ../libbox.aar "${AARS[@]}"
+          go run ./cmd/internal/merge_aar -output ../libbox-legacy.aar "${LEGACY_AARS[@]}"
 
       - name: Prepare Android project
         run: |
